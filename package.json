@@ -20,10 +20,13 @@
     "truth table",
     "truth-table",
     "binary",
-    "diagram"
+    "decision",
+    "diagram",
+    "logic",
+    "optimization"
   ],
   "devDependencies": {
-    "jest": "^30.1.3"
+    "jest": "^30.5.2"
   },
   "scripts": {
     "test": "jest"
