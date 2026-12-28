@@ -20,7 +20,10 @@ describe('optimalSolutions', () => {
     )
     const solutions = bdd.optimalSolutions(variableLabels, weightByLabel)
     expect(solutions.next().value).toEqual(new Map([[w._label, true], [x._label, true], [y._label, false], [z._label, false]]))
-    expect(solutions.next().done).toBe(true)
+    
+    const final = solutions.next()
+    expect(final.value).toEqual(7)
+    expect(final.done).toBe(true)
   })
 
   test('Multiple solutions are returned if the optimum is not unique', () => {
@@ -38,7 +41,10 @@ describe('optimalSolutions', () => {
     const solutions = bdd.optimalSolutions(variableLabels, weightByLabel)
     expect(solutions.next().value).toEqual(new Map([[w._label, true], [x._label, true], [y._label, false], [z._label, false]]))
     expect(solutions.next().value).toEqual(new Map([[w._label, false], [x._label, false], [y._label, true], [z._label, true]]))
-    expect(solutions.next().done).toBe(true)
+    
+    const final = solutions.next()
+    expect(final.value).toEqual(6)
+    expect(final.done).toBe(true)
   })
 
     test('No solutions are returned if none exist', () => {
@@ -48,7 +54,10 @@ describe('optimalSolutions', () => {
     }
     const bdd = ROBDD.and(x, ROBDD.not(x))
     const solutions = bdd.optimalSolutions(variableLabels, weightByLabel)
-    expect(solutions.next().done).toBe(true)
+
+    const final = solutions.next()
+    expect(final.value).toEqual(-Infinity)
+    expect(final.done).toBe(true)
   })
 
   test('Free choices of positively weighted variables are set to true', () => {
@@ -60,7 +69,10 @@ describe('optimalSolutions', () => {
     const bdd = y
     const solutions = bdd.optimalSolutions(variableLabels, weightByLabel)
     expect(solutions.next().value).toEqual(new Map([[x._label, true], [y._label, true]]))
-    expect(solutions.next().done).toBe(true)
+    
+    const final = solutions.next()
+    expect(final.value).toEqual(4)
+    expect(final.done).toBe(true)
   })
 
   test('Free choices of negatively weighted variables are set to false', () => {
@@ -72,7 +84,10 @@ describe('optimalSolutions', () => {
     const bdd = y
     const solutions = bdd.optimalSolutions(variableLabels, weightByLabel)
     expect(solutions.next().value).toEqual(new Map([[x._label, false], [y._label, true]]))
-    expect(solutions.next().done).toBe(true)
+
+    const final = solutions.next()
+    expect(final.value).toEqual(3)
+    expect(final.done).toBe(true)
   })
   
   test('Free choices of neutrally weighted variables are set to both true and false', () => {
@@ -85,6 +100,9 @@ describe('optimalSolutions', () => {
     const solutions = bdd.optimalSolutions(variableLabels, weightByLabel)
     expect(solutions.next().value).toEqual(new Map([[x._label, false], [y._label, true]]))
     expect(solutions.next().value).toEqual(new Map([[x._label, true], [y._label, true]]))
-    expect(solutions.next().done).toBe(true)
+    
+    const final = solutions.next()
+    expect(final.value).toEqual(3)
+    expect(final.done).toBe(true)
   })
 })
