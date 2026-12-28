@@ -76,7 +76,30 @@ stateDiagram-v2
    false: False
 ```
 
-For more involved examples, see: [this blog post](https://bitsandtheorems.com/fun-with-binary-decision-diagrams-in-the-browser/).
+## Optimization
+
+```javascript
+const w = ROBDD.variable()
+const x = ROBDD.variable()
+const y = ROBDD.variable()
+const z = ROBDD.variable()
+
+const weightByLabel = {
+  [w._label]: 5,
+  [x._label]: 1,
+  [y._label]: 4,
+  [z._label]: 2
+}
+const bdd = ROBDD.or(
+  ROBDD.andN([w, x, ROBDD.not(y), ROBDD.not(z)]),
+  ROBDD.andN([ROBDD.not(w), ROBDD.not(x), y, z])
+)
+
+// Prints all optimal solutions
+for (const solution of bdd.optimalSolutions(weightByLabel)) {
+  console.warn(solution)
+}
+```
 
 # Future plans
-- Support for linear Boolean optimization problems.
+None, currently.
