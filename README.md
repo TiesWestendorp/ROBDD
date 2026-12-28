@@ -27,6 +27,8 @@ npm i reduced-ordered-binary-decision-diagrams
 
 # Example
 
+## Printing solutions
+
 ```javascript
 const { ROBDD } = require('reduced-ordered-binary-decision-diagrams')
 
@@ -44,5 +46,60 @@ for(const solution of robdd.solutions([x._label, y._label])) {
 }
 ```
 
+## Diagramming
+
+```javascript
+const x = ROBDD.variable()
+const y = ROBDD.variable()
+const z = ROBDD.variable()
+const labelToIdentifier = {
+  [x._label]: "x",
+  [y._label]: "y",
+  [z._label]: "z"
+}
+
+ROBDD.or(ROBDD.and(x, y), z).toMermaid()
+```
+
+```mermaid
+stateDiagram-v2
+   1: x
+   1 --> 2: True
+   1 --> 3: False
+   2: y
+   2 --> true: True
+   2 --> 3: False
+   3: z
+   3 --> true: True
+   3 --> false: False
+   true: True
+   false: False
+```
+
+## Optimization
+
+```javascript
+const w = ROBDD.variable()
+const x = ROBDD.variable()
+const y = ROBDD.variable()
+const z = ROBDD.variable()
+
+const weightByLabel = {
+  [w._label]: 5,
+  [x._label]: 1,
+  [y._label]: 4,
+  [z._label]: 2
+}
+const bdd = ROBDD.or(
+  ROBDD.andN([w, x, ROBDD.not(y), ROBDD.not(z)]),
+  ROBDD.andN([ROBDD.not(w), ROBDD.not(x), y, z])
+)
+
+// Prints all optimal solutions
+for (const solution of bdd.optimalSolutions(weightByLabel)) {
+  console.warn(solution)
+}
+```
+
 # Future plans
-None, currently
+None, currently.
