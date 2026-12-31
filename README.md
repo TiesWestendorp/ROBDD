@@ -58,7 +58,7 @@ const labelToIdentifier = {
   [z._label]: "z"
 }
 
-ROBDD.or(ROBDD.and(x, y), z).toMermaid()
+ROBDD.or(ROBDD.and(x, y), z).toMermaid(labelToIdentifier)
 ```
 
 ```mermaid
